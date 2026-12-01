@@ -26,6 +26,18 @@ use Undkonsorten\HtmlMailUtility\Service\PlainTextServiceInterface;
 
 class PlainTextViewHelper extends AbstractViewHelper implements ViewHelperInterface
 {
+    /**
+     * The children are HTML markup and the result is plain text,
+     * neither must be escaped (e.g. "&" would become "&amp;" in the text)
+     *
+     * @var bool
+     */
+    protected $escapeChildren = false;
+
+    /**
+     * @var bool
+     */
+    protected $escapeOutput = false;
 
     /**
      * @var PlainTextServiceInterface

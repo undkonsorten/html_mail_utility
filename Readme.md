@@ -95,3 +95,10 @@ attribute. Leave unset to use tag content instead.
 * **baseUrl** (string, optional): If set, this value will
 be prepended to all on-site links to make them accessible from
 plain text. Not needed if your markup ships with absolute links.
+
+**Use this view helper for plain text output only**, e.g. a page type
+sent with `Content-Type: text/plain` or the plain text part of a mail.
+The result is not escaped: characters like `&` or `"` must appear as
+they are in plain text. HTML tags are removed, but text written as
+entities (e.g. `&lt;script&gt;`) is decoded to `<script>`. Never use
+the result in HTML output, it is not safe there.
