@@ -121,13 +121,21 @@ class ImageViewHelper extends AbstractTagBasedViewHelper
                 $this->tag->addAttribute('height', $processedImage->getProperty('height'));
             }
 
-            $alt = $image->getProperty('alternative');
+            // Registered arguments are not rendered as tag attributes automatically (Fluid 4+)
+            foreach (['ismap', 'longdesc', 'usemap'] as $attributeName) {
+                if (($this->arguments[$attributeName] ?? '') !== '') {
+                    $this->tag->addAttribute($attributeName, $this->arguments[$attributeName]);
+                }
+            }
+
+            $alt = (string)($this->arguments['alt'] ?? '');
+            if ($alt === '') {
+                $alt = (string)($image->getProperty('alternative') ?? '');
+            }
             $title = $image->getProperty('title');
 
             // The alt-attribute is mandatory to have valid html-code, therefore add it even if it is empty
-            if (empty($this->arguments['alt'])) {
-                $this->tag->addAttribute('alt', $alt);
-            }
+            $this->tag->addAttribute('alt', $alt);
             if (empty($this->additionalArguments['title']) && $title) {
                 $this->tag->addAttribute('title', $title);
             }
