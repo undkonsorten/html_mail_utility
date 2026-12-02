@@ -1,6 +1,6 @@
 {
     "name": "undkonsorten/html-mail-utility",
-    "description": "Mail Utility: css inlining and plaintext",
+    "description": "HTML Mail Utility - Mail Utility: css inlining and plaintext",
     "type": "typo3-cms-extension",
     "require": {
         "tijsverkoyen/css-to-inline-styles":"^2.2",
@@ -23,7 +23,10 @@
     },
 	"extra": {
 		"typo3/cms":{
-			"extension-key": "html_mail_utility"
+			"extension-key": "html_mail_utility",
+			"Package": {
+				"providesPackages": {}
+			}
 		},
 		"branch-alias": {
 			"dev-main": "2.1.x-dev"
