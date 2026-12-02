@@ -24,6 +24,7 @@
 	"extra": {
 		"typo3/cms":{
 			"extension-key": "html_mail_utility",
+			"version": "2.1.2",
 			"Package": {
 				"providesPackages": {}
 			}
